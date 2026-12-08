@@ -1,26 +1,68 @@
+/* Global stylesheet for Casa Luxe light warm quiet-luxury palette, typography, and motion. */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0A0A0A;
+  --grey: #6A6A6A;
+  --white: #FFFFFF;
+  --beige: #EBE5DB;
+  --beige-deep: #D6CDBF;
+  --bronze: #9A7B4F;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0A0A0A;
+  --color-grey: #6A6A6A;
+  --color-beige: #EBE5DB;
+  --color-beige-deep: #D6CDBF;
+  --color-bronze: #9A7B4F;
+  --font-serif: var(--font-italiana), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #0A0A0A;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFFFFF;
+  color: #0A0A0A;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #9A7B4F;
+  color: #FFFFFF;
+}
+
+/* Subtle drifting fabric-weave texture for CTA background */
+@keyframes fabricDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, -14px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fabric-drift {
+  animation: fabricDrift 28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fabric-drift {
+    animation: none;
+  }
 }
